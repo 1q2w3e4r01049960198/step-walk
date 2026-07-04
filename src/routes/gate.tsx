@@ -44,9 +44,11 @@ function GatePage() {
       const r = await verify({ data: { code: raw, deviceId: getDeviceId() } });
       if (r.ok) {
         setActivated(true);
-        navigate({ to: "/", replace: true });
+        window.location.href = "https://step-walks-cret.lovable.app/";
+        return;
       } else {
         setError(
+
           r.reason === "not_found" ? "코드를 찾을 수 없어요." :
           r.reason === "inactive" ? "비활성화된 코드입니다." :
           r.reason === "already_used" ? "이미 다른 기기에서 사용된 코드입니다." :
