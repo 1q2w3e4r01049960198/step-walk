@@ -214,9 +214,9 @@ export const adminGetCodeStats = createServerFn({ method: "POST" })
 
       const stats = {
         total: rows?.length || 0,
-        active: rows?.filter(r => r.active).length || 0,
-        inactive: rows?.filter(r => !r.active).length || 0,
-        used: rows?.filter(r => r.used_by_device_id).length || 0,
+        active: rows?.filter((r: any) => r.active).length || 0,
+        inactive: rows?.filter((r: any) => !r.active).length || 0,
+        used: rows?.filter((r: any) => r.used_by_device_id).length || 0,
         codes: rows || []
       };
 
