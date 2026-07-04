@@ -21,8 +21,8 @@ export const verifyActivationCode = createServerFn({ method: "POST" })
     if (!data.deviceId) return { ok: false as const, reason: "no_device_id" };
     
     try {
-      const { getSupabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const supabaseAdmin = await getSupabaseAdmin();
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      
       
       const { data: row, error } = await supabaseAdmin
         .from("activation_codes")
@@ -93,8 +93,8 @@ export const adminListCodes = createServerFn({ method: "POST" })
     try {
       await requireAdmin(data.phone);
       console.log("[adminListCodes] Listing codes for admin");
-      const { getSupabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const supabaseAdmin = await getSupabaseAdmin();
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      
       
       const { data: rows, error } = await supabaseAdmin
         .from("activation_codes")
@@ -118,8 +118,8 @@ export const adminCreateCode = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     try {
       await requireAdmin(data.phone);
-      const { getSupabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const supabaseAdmin = await getSupabaseAdmin();
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      
       
       const code = randomCode(8);
       console.log("[adminCreateCode] Creating random code:", code);
@@ -150,8 +150,8 @@ export const adminToggleCode = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     try {
       await requireAdmin(data.phone);
-      const { getSupabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const supabaseAdmin = await getSupabaseAdmin();
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      
       
       console.log("[adminToggleCode] Toggling code id:", data.id, "to active:", data.active);
       const { error } = await supabaseAdmin
@@ -175,8 +175,8 @@ export const adminDeleteCode = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     try {
       await requireAdmin(data.phone);
-      const { getSupabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const supabaseAdmin = await getSupabaseAdmin();
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      
       
       console.log("[adminDeleteCode] Deleting code id:", data.id);
       const { error } = await supabaseAdmin
@@ -200,8 +200,8 @@ export const adminGetCodeStats = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     try {
       await requireAdmin(data.phone);
-      const { getSupabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const supabaseAdmin = await getSupabaseAdmin();
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      
       
       const { data: rows, error } = await supabaseAdmin
         .from("activation_codes")
@@ -234,8 +234,8 @@ export const adminGenerateBulkCodes = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     try {
       await requireAdmin(data.phone);
-      const { getSupabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const supabaseAdmin = await getSupabaseAdmin();
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      
       
       const count = data.count || 300;
       console.log("[adminGenerateBulkCodes] Starting bulk code generation:", count);
