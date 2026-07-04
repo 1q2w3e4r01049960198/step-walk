@@ -1,5 +1,21 @@
 const ACT_KEY = 'stepwalk_activated_v1';
 const ADMIN_KEY = 'stepwalk_admin_phone_v1';
+const DEVICE_KEY = 'stepwalk_device_id_v1';
+
+export function getDeviceId(): string {
+  const storage = typeof window !== 'undefined' ? window.localStorage : null;
+  if (!storage) return '';
+  try {
+    let id = storage.getItem(DEVICE_KEY);
+    if (!id) {
+      id = (crypto.randomUUID?.() ?? Math.random().toString(36).slice(2) + Date.now().toString(36));
+      storage.setItem(DEVICE_KEY, id);
+    }
+    return id;
+  } catch {
+    return '';
+  }
+}
 
 function getStorage() {
   if (typeof window === 'undefined') return null;
