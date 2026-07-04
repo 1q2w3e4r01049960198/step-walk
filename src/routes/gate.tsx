@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Footprints, Loader2 } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { verifyActivationCode, adminLogin } from "@/lib/gate.functions";
-import { isActivated, setActivated, setAdminPhone } from "@/lib/gate-client";
+import { isActivated, setActivated, setAdminPhone, getDeviceId } from "@/lib/gate-client";
 
 export const Route = createFileRoute("/gate")({
   head: () => ({ meta: [{ title: "StepWalk 활성화" }, { name: "description", content: "활성화 코드를 입력하세요." }] }),
