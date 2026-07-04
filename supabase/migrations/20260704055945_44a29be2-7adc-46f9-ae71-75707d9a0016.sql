@@ -1,0 +1,2 @@
+ALTER TABLE public.activation_codes ADD COLUMN IF NOT EXISTS used_by_device_id text;
+CREATE POLICY "No client access" ON public.activation_codes FOR ALL TO authenticated, anon USING (false) WITH CHECK (false);
