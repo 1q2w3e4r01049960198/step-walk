@@ -250,7 +250,7 @@ export const adminGenerateBulkCodes = createServerFn({ method: "POST" })
         throw fetchError;
       }
       
-      const existingCodeSet = new Set((existingCodes || []).map(r => r.code));
+      const existingCodeSet = new Set((existingCodes || []).map((r: any) => r.code));
       console.log("[adminGenerateBulkCodes] Found", existingCodeSet.size, "existing codes");
       
       // 중복 없는 새 코드 생성
