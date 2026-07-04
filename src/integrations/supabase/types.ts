@@ -23,6 +23,7 @@ export type Database = {
           max_uses: number
           note: string | null
           use_count: number
+          used_by_device_id: string | null
         }
         Insert: {
           active?: boolean
@@ -32,6 +33,7 @@ export type Database = {
           max_uses?: number
           note?: string | null
           use_count?: number
+          used_by_device_id?: string | null
         }
         Update: {
           active?: boolean
@@ -41,6 +43,7 @@ export type Database = {
           max_uses?: number
           note?: string | null
           use_count?: number
+          used_by_device_id?: string | null
         }
         Relationships: []
       }
