@@ -41,7 +41,7 @@ function GatePage() {
           return;
         }
       }
-      const r = await verify({ data: { code: raw } });
+      const r = await verify({ data: { code: raw, deviceId: getDeviceId() } });
       if (r.ok) {
         setActivated(true);
         navigate({ to: "/", replace: true });
@@ -49,7 +49,8 @@ function GatePage() {
         setError(
           r.reason === "not_found" ? "코드를 찾을 수 없어요." :
           r.reason === "inactive" ? "비활성화된 코드입니다." :
-          r.reason === "exhausted" ? "사용 횟수를 초과했습니다." :
+          r.reason === "already_used" ? "이미 다른 기기에서 사용된 코드입니다." :
+          r.reason === "no_device_id" ? "기기 정보를 읽을 수 없어요." :
           "코드를 입력해주세요."
         );
       }
