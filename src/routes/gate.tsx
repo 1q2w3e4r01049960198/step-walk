@@ -6,7 +6,7 @@ import { verifyActivationCode } from "@/lib/gate.functions";
 import { isActivated, setActivated, getDeviceId } from "@/lib/gate-client";
 
 export const Route = createFileRoute("/gate")({
-  head: () => ({ meta: [{ title: "StepWalk 활성화" }, { name: "description", content: "활성화 코드를 입력하세요." }] }),
+  head: () => ({ meta: [{ title: "StepWalk 활성화" }, { name: "description", content: "StepWalk 활성화 화면" }] }),
   component: GatePage,
 });
 
@@ -57,7 +57,6 @@ function GatePage() {
             <Footprints className="size-7 text-white" />
           </div>
           <div className="text-xl font-extrabold text-pedo-accent">StepWalk</div>
-          <div className="text-xs text-pedo-muted mt-1">활성화 코드를 입력해주세요</div>
         </div>
 
         <form onSubmit={submit} className="bg-pedo-card border border-pedo-border rounded-2xl p-5 space-y-3">
@@ -67,7 +66,7 @@ function GatePage() {
             placeholder="예: ABCD1234"
             autoComplete="off"
             autoCapitalize="characters"
-            className="w-full bg-pedo-bg border border-pedo-border rounded-xl px-4 py-3 text-center text-lg font-bold tracking-widest tabular-nums"
+            className="w-full bg-pedo-bg border border-pedo-border rounded-xl px-3 py-3 text-center text-lg font-bold tracking-widest tabular-nums"
             style={{ touchAction: "manipulation" }}
           />
           {error && <div className="text-xs text-red-500 text-center">{error}</div>}
