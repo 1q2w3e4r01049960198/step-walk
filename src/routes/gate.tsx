@@ -31,7 +31,7 @@ function GatePage() {
       const r = await verify({ data: { code: raw, deviceId: getDeviceId() } });
       if (r.ok) {
         setActivated(true);
-        window.location.href = "https://step-walks-cret.lovable.app/";
+        navigate({ to: "/", replace: true });
         return;
       } else {
         setError(

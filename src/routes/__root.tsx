@@ -87,10 +87,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "StepWalk — 걸음수 트래커" },
       { name: "twitter:description", content: "오늘의 걸음수를 확인하고 랭킹에 도전하세요." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/7dMj0leVMcRLd01oeiHuFIiE7xq1/social-images/social-1783053557319-2103.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/7dMj0leVMcRLd01oeiHuFIiE7xq1/social-images/social-1783053557319-2103.webp" },
     ],
     links: [
+      {
+        rel: "icon",
+        href: "/favicon.ico",
+      },
       {
         rel: "stylesheet",
         href: appCss,
